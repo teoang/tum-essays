@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+
+% TUM style guide: A4, Times/Arial, 12 pt, 2 cm margins, 1.5 line spacing.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee,backend=biber]{biblatex}
+
+\addbibresource{references.bib}
+\urlstyle{same}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{textgray}{HTML}{222222}
+\definecolor{rulegray}{HTML}{B8C2CC}
+
+\onehalfspacing
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.2em}
+\setlength{\emergencystretch}{2em}
+\color{textgray}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\degreeprogram}
+\fancyhead[R]{\footnotesize\essaytitle}
+\fancyfoot[C]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
+
+\titleformat{\section}
+  {\large\bfseries}
+  {\thesection}
+  {0.6em}
+  {}
+  []
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection}
+  {0.6em}
+  {}
+  []
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+\setlength{\bibitemsep}{0.45em}
+
+\hypersetup{
+  pdftitle={Scientific Essay},
+  pdfauthor={},
+  pdfsubject={Application for M.Sc. Informatics},
+  pdfkeywords={TUM, M.Sc. Informatics, scientific essay}
+}
+
+\newenvironment{openingstat}
+  {\begin{quote}\large\itshape\color{textgray}}
+  {\end{quote}\vspace{0.4em}}
+
+\newcommand{\applicantname}{}
+\newcommand{\dateofbirth}{}
+\newcommand{\essaytitle}{}
+\newcommand{\abstracttext}{}
+\newcommand{\degreeprogram}{}
+\newcommand{\creationdate}{\today}
+\newcommand{\metadataitem}[2]{%
+  \ifdefempty{#2}{}{\textbf{#1}\hspace{0.4em}#2\par}%
+}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\vspace*{1cm}
+
+\begin{flushleft}
+  \ifdefempty{\essaytitle}
+    {{\LARGE\bfseries Scientific Essay / Paper\par}}
+    {{\LARGE\bfseries \essaytitle\par}}
+
+  \vspace{0.8em}
+
+  \textcolor{rulegray}{\rule{\textwidth}{0.4pt}}
+
+  \vspace{0.9em}
+
+  \metadataitem{Applicant}{\applicantname}
+  \metadataitem{Date of birth}{\dateofbirth}
+  \metadataitem{Degree program}{\degreeprogram}
+  \metadataitem{Date of creation}{\creationdate}
+
+\end{flushleft}
+
+\ifdefempty{\abstracttext}{}{%
+  \vspace{1em}
+  {\large\bfseries Abstract\par}
+  \vspace{0.4em}
+  \abstracttext
+}
+
+\vspace{1.2em}
+
+\tableofcontents
+
+\clearpage
+
+\section{Introduction}
+
+\subsection{Problem Statement}
+
+\subsection{Research Question}
+
+\section{State of the Art}
+
+\section{Discussion}
+
+\section{Conclusion}
+
+\printbibliography[title={References}]
+
+\end{document}
