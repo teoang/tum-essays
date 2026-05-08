@@ -3,8 +3,11 @@ A minimal tracking repository designed to manage the lifecycle of my TUM applica
 
 ```text
 project/
+├── .gitignore
+├── Makefile
+├── README.md
 ├── main.tex
-├── references.bib
-└── output/
-    └── main.pdf
+├── build/
+├── output/
+└── references_material/
 ```
