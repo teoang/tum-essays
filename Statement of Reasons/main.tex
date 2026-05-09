@@ -3,12 +3,26 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
-\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[a4paper,top=28mm,bottom=30mm,left=29mm,right=29mm]{geometry}
 \usepackage{setspace}
-\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
 
-\setstretch{1.15}
+\setstretch{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.82em}
+\setlength{\emergencystretch}{2em}
 \pagestyle{plain}
+\frenchspacing
+
+\newcommand{\statementheading}[1]{
+  \vspace{0.85em}
+  {\large\bfseries #1\par}
+  \vspace{-0.25em}
+  \hrule height 0.35pt
+  \vspace{0.65em}
+}
 
 \begin{document}
 
@@ -20,9 +34,9 @@ Throughout my undergraduate studies, I became interested in ML/AI, especially in
 
 Under the supervision of Professor Marini and Fagioli, I began by studying the necessary theoretical and technical foundations through textbooks and research material provided by the laboratory. I then applied this preparation to my internship project, where I developed a reproducible pipeline for the identification of brain tumors from MRI images using DL. This confirmed my interest in ML/AI, and strengthened my motivation to pursue a research-oriented Master’s program in Informatics.
 
-Also, during my BSc, I really enjoyed studying more theoretical subjects like Automata and Computability, Optimization, Functional Programming, etc., and I would be very interested in continuing with them.
+During my BSc, I also enjoyed more theoretical subjects, such as Automata and Computability, Optimization, and Functional Programming. This is another reason why I am interested in the M.Sc. Informatics at TUM, as it would allow me to continue building a solid background in computer science.
 
-Why TUM?
+\statementheading{Why TUM?}
 
 During my internship, I met a PhD student who told me about his experience at TUM and how positive it had been for him. This encouraged me to learn more about the university, and I soon realized that TUM offers many opportunities to work in the areas I am interested in, such as the Computer Vision Group led by Prof. Cremers and the Chair of Computer Aided Medical Procedures led by Prof. Navab.
 
