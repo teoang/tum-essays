@@ -1,13 +1,25 @@
-# tum-essays
-A minimal tracking repository designed to manage the lifecycle of my TUM application essays.
+# TUM MSc Application
+
+A minimal tracking repository for the written documents in my TUM MSc application.
 
 ```text
-project/
+tum-msc-application/
 ├── .gitignore
-├── Makefile
 ├── README.md
-├── main.tex
-├── build/
-├── output/
-└── references_material/
+├── Essay/
+│   ├── .gitignore
+│   ├── Makefile
+│   ├── main.tex
+│   ├── references.bib
+│   ├── notes.md
+│   ├── sources/
+│   ├── build/
+│   └── output/
+└── Letter of Motivation/
+    ├── .gitignore
+    ├── Makefile
+    ├── main.tex
+    ├── notes.md
+    ├── build/
+    └── output/
 ```
