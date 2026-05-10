@@ -8,6 +8,10 @@
 \usepackage{microtype}
 \usepackage{newtxtext}
 \usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\definecolor{rulegray}{HTML}{B8C2CC}
 
 \onehalfspacing
 \setlength{\parindent}{0pt}
@@ -24,9 +28,41 @@
 
 \begin{document}
 
-{\bfseries Degree program: M.Sc. Informatics}
+% //Cover
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
 
-\vspace{1.5em}
+\vspace*{0.55cm}
+
+\includegraphics[width=0.13\textwidth]{cover/logo_tum.png}
+
+\vspace{0.2cm}
+
+{\Large Technical University of Munich\par}
+
+\vspace{0.2cm}
+
+{\normalsize Application for M.Sc. Informatics\par}
+
+\vspace{0.9cm}
+
+\textcolor{rulegray}{\rule{0.72\textwidth}{0.4pt}}
+
+\vspace{1.1cm}
+
+{\LARGE\bfseries Statement of Reason\par}
+
+\vfill
+
+{\large Matteo Angeloro\par}
+
+\vspace{0.25cm}
+
+{\normalsize May 8, 2026\par}
+
+\end{titlepage}
+% //End cover
 
 Dear Members of the Admissions Committee,
 
