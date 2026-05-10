@@ -1,0 +1,258 @@
+\documentclass[12pt,a4paper]{article}
+
+% TUM style guide: A4, Times/Arial, 12 pt, 2 cm margins, 1.5 line spacing.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{etoolbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee,backend=biber]{biblatex}
+
+\addbibresource{references.bib}
+\urlstyle{same}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{textgray}{HTML}{222222}
+\definecolor{rulegray}{HTML}{B8C2CC}
+
+\onehalfspacing
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.2em}
+\setlength{\columnsep}{18pt}
+\setlength{\emergencystretch}{2em}
+\color{textgray}
+
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{}
+\fancyhead[R]{\footnotesize\essaytitle}
+\fancyfoot[C]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
+
+\titleformat{\section}
+  {\large\bfseries}
+  {\thesection}
+  {0.6em}
+  {}
+  []
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection}
+  {0.6em}
+  {}
+  []
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+\setlength{\bibitemsep}{0.45em}
+
+\hypersetup{
+  pdftitle={Scientific Essay},
+  pdfauthor={},
+  pdfsubject={Application for M.Sc. Data Engineering and Analytics},
+  pdfkeywords={TUM, M.Sc. Data Engineering and Analytics, scientific essay}
+}
+
+\newenvironment{openingstat}
+  {\begin{quote}\large\itshape\color{textgray}}
+  {\end{quote}\vspace{0.4em}}
+
+\newcommand{\applicantname}{}
+\newcommand{\dateofbirth}{}
+\newcommand{\essaytitle}{With the recent development of powerful CPUs, is it still necessary to write highly efficient code?}
+\newcommand{\abstracttext}{This essay discusses how social networks can influence society through technical and psychological design choices. It focuses on three aspects: short-form content, algorithmic ranking, and engagement mechanisms. It also discusses possible technical solutions from an informatics point of view. The essay argues that social networks are not neutral tools, because their design can affect what users see and how they behave online. }
+\newcommand{\degreeprogram}{M.Sc. Data Engineering and Analytics}
+\newcommand{\creationdate}{May 8, 2026}
+\newcommand{\metadataitem}[2]{%
+  \ifdefempty{#2}{}{\textbf{#1}\hspace{0.4em}#2\par}%
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\pagenumbering{roman}
+
+% //Cover
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{0.55cm}
+
+\includegraphics[width=0.13\textwidth]{cover/logo_tum.png}
+
+\vspace{0.2cm}
+
+{\Large Technical University of Munich\par}
+
+\vspace{0.2cm}
+
+{\normalsize Application for M.Sc. Data Engineering and Analytics\par}
+
+\vspace{0.9cm}
+
+\textcolor{rulegray}{\rule{0.72\textwidth}{0.4pt}}
+
+\vspace{0.6cm}
+
+{\LARGE\bfseries \essaytitle\par}
+
+\vspace{0.75cm}
+
+\includegraphics[width=0.43\textwidth]{cover/Die_Zwitscher-Maschine_(Twittering_Machine),_1922_-_Paul_Klee.jpg}
+
+\vspace{0.25cm}
+
+{\small\itshape Paul Klee, \textit{Twittering Machine} (1922)\par}
+
+\vspace{0.15cm}
+
+\vfill
+
+{\large Matteo Angeloro\par}
+
+\vspace{0.25cm}
+
+{\normalsize \creationdate\par}
+
+\end{titlepage}
+% //End cover
+
+\setcounter{page}{2}
+\thispagestyle{empty}
+
+\vspace*{1cm}
+
+\begin{flushleft}
+  \ifdefempty{\essaytitle}
+    {{\LARGE\bfseries Scientific Essay / Paper\par}}
+    {{\LARGE\bfseries \essaytitle\par}}
+
+  \vspace{0.8em}
+
+  \textcolor{rulegray}{\rule{\textwidth}{0.4pt}}
+
+  \vspace{0.9em}
+
+  \metadataitem{Applicant}{\applicantname}
+  \metadataitem{Date of birth}{\dateofbirth}
+
+\end{flushleft}
+
+\ifdefempty{\abstracttext}{}{%
+  \vspace{1em}
+  {\large\bfseries Abstract\par}
+  \vspace{0.4em}
+  \abstracttext
+}
+
+\clearpage
+
+\tableofcontents
+
+\vfill
+
+\begin{center}
+\begin{minipage}{0.82\textwidth}
+\itshape
+By 2023, more than 46 percent of teens report being online "almost all of the time."
+
+\vspace{0.7em}
+
+By 2015, one in five American teen girls use social media more than 40 hours a week...
+\end{minipage}
+
+\vspace{0.5em}
+
+{\small \cite{haidt2024anxious}}
+\end{center}
+
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\twocolumn
+
+\section{Introduction}
+
+Even before social networks became popular, some scholars such as Neil Postman and Marshall McLuhan had already begun to study how media, understood as means of communication such as radio, television, and social networks, influence the way we think, how we discuss, and how we perceive reality (McLuhan famously argued that “the medium is the message” \cite{mcluhan1964understanding}). In his book \textit{Amusing Ourselves to Death} \cite{postman1985amusing}, Postman argued that the form of a medium (such as TV or today's social networks) matters as much as the message it carries. His main concern was that television was changing public discourse by making even more serious topics look like entertainment. Politics, news, and culture became shorter, more visual, and more focused on entertainment. This made long attention and serious discussion harder.
+
+These ideas later became relevant for the internet, smartphones, and finally social networks. Nicholas Carr, one of the first journalists to focus on this issue, argued that the internet can make attention more fragmented \cite{carr2010shallows}. Cal Newport, a computer science professor at Georgetown University, argued that deep concentration has become harder in a digital environment full of interruptions \cite{newport2016deepwork}. More recently, Jonathan Haidt discussed the possible effects of smartphones and social media on young people \cite{haidt2024anxious}. Together, these works show that digital technologies can have a profound influence on human society.
+
+These ideas are still useful today, but \textit{social networks add a new technical layer}. Platforms such as Instagram, TikTok, YouTube, and Facebook are not simply neutral/static communication tools. They are software systems that collect user data, rank content and measure engagement. Their influence also comes from the technical choices made by engineers that decide what content becomes visible, repeated, or rewarded.
+
+\subsection{Research Question}
+
+The question that this essay aims to discuss is very direct: how can technical (and psychological) choices made during the design of social network platforms influence society, and what are some technical remedies that can be implemented?
+
+\section{Discussion}
+
+\subsection{Content format}
+
+These are the technical decisions about what type of content platforms favor. In recent years, after TikTok entered the market, big tech companies realized that promoting short-form videos, reels, and vertical scrolling videos was correlated with an increase in the objective functions they use, such as more ads shown, higher revenues, etc. \cite{meta2023q1earnings,alphabet2024q4earnings}
+
+This type of content may also have relevant side effects on people. A recent meta-analysis of 58 studies with 96,676 participants found positive associations between short-form video use and negative outcomes such as anxiety and stress \cite{tang2026shortformmentalhealth}.
+
+\subsection{Algorithmic selection and ranking}
+
+Social networks do not show content in a neutral or chronological way. They select and personalize information according to signals such as watch time, likes and predicted engagement.
+
+This means that two users can open the same platform and see a very different feed. If a user often watches, likes, or shares one type of content, the platform may show more similar content later. This can make the feed more interesting for the user, but it can also reduce the number of different viewpoints that appear. A study based on aggregated data from 208 million US Facebook users found that users often see more content from sources close to their own political views, and that ranking can make this separation stronger \cite{gonzalezbailon2023segregation}.
+
+\subsection{Engagement mechanisms}
+
+These mechanisms transform social interaction into measurable feedback. Likes, comments, shares, notifications, and view counts encourage users to return to the platform and to evaluate their social presence through numbers.
+
+The important point is that these features make social approval visible. In real life, people do not usually see a number attached to every conversation or opinion. On social networks, instead, almost every action can receive a score. A post with many likes or comments can feel successful, while a post with few reactions can feel ignored. This can push users to check the platform again and to care more about how their content performs. 
+
+Meta-analyses do not show that this affects everyone in the same way, but the evidence is based on large samples. For example, one meta-analysis included 51 studies with 680,506 participants, while another included 172 articles with 252,337 participants and found positive associations between problematic social networking use and anxiety symptoms \cite{ansari2024wellbeing,du2024anxiety}.
+
+\subsection{Acceptance and possible solutions}
+
+A useful concept here is pro-innovation bias, described by Everett M. Rogers in his work on the diffusion of innovations\cite{rogers2003diffusion}. This bias is the tendency to assume that a new technology is good and should spread quickly, while its possible problems receive less attention. This can also happen with social networks. Since they are popular, and new, society often accepts them before fully discussing their side effects. As a result, platforms can grow for many years before rules, public debate, and design limits catch up with them.
+
+Another point is the type of solutions that are usually discussed. Many proposals focus on personal behavior, such as using social media less or changing individual habits. These ideas can be useful, but they are outside the main focus of this essay. 
+
+From an informatics point of view, these solutions can be made more concrete. Some possible technical measures are:
+
+\begin{itemize}
+  \item Platforms could be required to disclose the objective functions used by their ranking and recommender systems, for example whether the model maximizes watch time.
+  \item Independent audits could test the output of recommender systems by using controlled user profiles and checking whether the system gives different rankings to different groups of users.
+  \item Platforms could be required to perform A/B testing to measure possible negative effects of design changes.
+  \item  Causal inference methods could help separate correlation from causation, for example by testing whether a design change actually causes longer use.
+  \item Privacy-preserving personalization could help users receive useful recommendations without giving platforms too much personal data.
+  \item Users could be offered a real non-personalized feed, where content is ordered chronologically or by explicit user choices.
+  \item Stronger hardcoded limits could be used for young users, such as age limits or restrictions during the night.
+\end{itemize}
+
+These measures would not solve the whole problem, but they would make platform design part of the solution.
+
+\section{Conclusion}
+
+In conclusion, there is now more scientific evidence that social networks can have side effects. This idea is not strange anymore: many researchers and many people in public debate talk about it. However, people still use these platforms every day, and society often accepts these problems as normal.
+
+This is strange if social networks are compared with other products. If a drug or a food product had important side effects, clear labels and warnings would be expected. Social networks can also affect people’s attention, behavior, and mental health. For this reason, they should be taken seriously too.
+
+From a technical point of view, this also means that platform design should be tested, audited, and improved, not only optimized for engagement.
+
+\vspace{0.6em}
+
+\noindent\textit{As Tristan Harris and the Center for Humane Technology argue, the goal should not be to reject technology. Informatics can be a positive force when it is used to build systems that help people, instead of only keeping them online \cite{centerhumanetech}.}
+
+\clearpage
+\onecolumn
+
+\printbibliography[title={References}]
+
+\end{document}
