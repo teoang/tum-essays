@@ -11,6 +11,7 @@
 \usepackage{microtype}
 \usepackage{csquotes}
 \usepackage{etoolbox}
+\usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
@@ -71,7 +72,7 @@
 \newcommand{\applicantname}{}
 \newcommand{\dateofbirth}{}
 \newcommand{\essaytitle}{The influence of social networks on human society: platform design, algorithmic feeds, and mental health}
-\newcommand{\abstracttext}{This essay discusses how social networks can influence society through technical and psychological design choices. It focuses on three aspects: short-form content, algorithmic ranking, and engagement mechanisms. The essay argues that social networks are not neutral tools, because their design can affect what users see and how they behave online.}
+\newcommand{\abstracttext}{This essay discusses how social networks can influence society through technical and psychological design choices. It focuses on three aspects: short-form content, algorithmic ranking, and engagement mechanisms. It also discusses possible technical solutions from an informatics point of view. The essay argues that social networks are not neutral tools, because their design can affect what users see and how they behave online. }
 \newcommand{\degreeprogram}{M.Sc. Informatics}
 \newcommand{\creationdate}{May 8, 2026}
 \newcommand{\metadataitem}[2]{%
@@ -80,6 +81,56 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
+\pagenumbering{roman}
+
+% //Cover
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{0.55cm}
+
+\includegraphics[width=0.13\textwidth]{cover/logo_tum.png}
+
+\vspace{0.2cm}
+
+{\Large Technical University of Munich\par}
+
+\vspace{0.2cm}
+
+{\normalsize Application for M.Sc. Informatics\par}
+
+\vspace{0.9cm}
+
+\textcolor{rulegray}{\rule{0.72\textwidth}{0.4pt}}
+
+\vspace{0.6cm}
+
+{\LARGE\bfseries \essaytitle\par}
+
+\vspace{0.75cm}
+
+\includegraphics[width=0.43\textwidth]{cover/Die_Zwitscher-Maschine_(Twittering_Machine),_1922_-_Paul_Klee.jpg}
+
+\vspace{0.25cm}
+
+{\small\itshape Paul Klee, \textit{Twittering Machine} (1922)\par}
+
+\vspace{0.15cm}
+
+\vfill
+
+{\large Matteo Angeloro\par}
+
+\vspace{0.25cm}
+
+{\normalsize \creationdate\par}
+
+\end{titlepage}
+% //End cover
+
+\setcounter{page}{2}
 \thispagestyle{empty}
 
 \vspace*{1cm}
@@ -114,6 +165,8 @@
 \tableofcontents
 
 \clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
 \twocolumn
 
 \section{Introduction}
