@@ -191,6 +191,8 @@ This problem is still important today. Modern CPUs are very powerful, but softwa
 
 With the recent development of powerful CPUs, is it still necessary to write highly efficient code, and if so, when does it matter?
 
+\section{Discussion}
+
 \subsection{Amdahl's Law}
 
 \begin{figure}[t]
@@ -208,15 +210,6 @@ S(N) = \frac{1}{(1 - P) + \frac{P}{N}}
 \]
 
 Here, \(S(N)\) is the speed-up, \(P\) is the part of the program that can be improved or parallelized, and \(N\) is the number of processors. The important idea is that the part that cannot be improved still limits the whole program.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{sources/AmdahlsLaw.png}
-  \caption{Amdahl's law demonstrates the theoretical maximum speedup of an overall system and the concept of diminishing returns \cite{wikipediaamdahlslaw}.}
-\end{figure}
-
-
-\section{Discussion}
 
 \subsection{When efficiency matters less}
 
