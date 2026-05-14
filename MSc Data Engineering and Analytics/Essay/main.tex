@@ -195,12 +195,6 @@ With the recent development of powerful CPUs, is it still necessary to write hig
 
 \subsection{Amdahl's Law}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{sources/AmdahlsLaw.png}
-  \caption{Amdahl's law demonstrates the theoretical maximum speedup of an overall system and the concept of diminishing returns \cite{wikipediaamdahlslaw}.}
-\end{figure}
-
 Before discussing when efficiency matters less or more, it is useful to introduce Amdahl's Law. The law describes the maximum speed-up that can be obtained by improving only part of a system. In simple terms, if only one part of a program becomes faster, the total program does not become faster in the same proportion.
 
 A common form of the formula is:
@@ -210,6 +204,15 @@ S(N) = \frac{1}{(1 - P) + \frac{P}{N}}
 \]
 
 Here, \(S(N)\) is the speed-up, \(P\) is the part of the program that can be improved or parallelized, and \(N\) is the number of processors. The important idea is that the part that cannot be improved still limits the whole program.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\linewidth]{sources/AmdahlsLaw.png}
+  \caption{Amdahl's law demonstrates the theoretical maximum speedup of an overall system and the concept of diminishing returns \cite{wikipediaamdahlslaw}.}
+\end{figure}
+
+This idea is directly related to the research question. More powerful CPUs can improve the parts of a program that are limited by computation, but they cannot remove every bottleneck. If much of the execution time is spent in a serial section, in memory access or in disk I/O,then adding more CPU power gives only limited benefits. Therefore, if efficient code is still necessary, is not because every line must be optimized, but because the parts that dominate execution time determine the performance of the whole system.
+
 
 \subsection{When efficiency matters less}
 
