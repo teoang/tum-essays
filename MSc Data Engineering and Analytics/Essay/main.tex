@@ -195,15 +195,7 @@ With the recent development of powerful CPUs, is it still necessary to write hig
 
 \subsection{Amdahl's Law}
 
-Before discussing when efficiency matters less or more, it is useful to introduce Amdahl's Law. The law describes the maximum speed-up that can be obtained by improving only part of a system. In simple terms, if only one part of a program becomes faster, the total program does not become faster in the same proportion.
-
-A common form of the formula is:
-
-\[
-S(N) = \frac{1}{(1 - P) + \frac{P}{N}}
-\]
-
-Here, \(S(N)\) is the speed-up, \(P\) is the part of the program that can be improved or parallelized, and \(N\) is the number of processors. The important idea is that the part that cannot be improved still limits the whole program.
+Before discussing when efficiency matters less or more, it is useful to introduce Amdahl's Law. The law describes the maximum speed-up that can be obtained by improving only part of a system. In simple terms, if only one part of a program becomes faster, the total program does not become faster in the same proportion. The important idea is that the part that cannot be improved still limits the whole program.
 
 \begin{figure}[ht]
   \centering
@@ -217,6 +209,8 @@ This idea is directly related to the research question. More powerful CPUs can i
 \subsection{When efficiency matters less}
 
 The importance of highly efficient code becomes secondary when the program is already fast enough to serve its intended function. Thus, speeding up the code may not improve the real experience for the user. For example, if a small script runs once in a while and its execution is done in a few seconds, then spending many hours to make it slightly faster may not be useful. 
+
+A more concrete example comes from web performance. For some time, developers were concerned that complex CSS selectors could make web pages slower. Steve Souders, one of the leading figures in web performance, tested this idea with large pages containing thousands of DOM elements and CSS rules, using 12 browsers. Even in these large test cases, the average slowdown from simple selectors to the worst complex selectors was only about 50 ms, and for common browsers it was about 20 ms. His conclusion was that, for most websites, optimizing CSS selectors was not worth the cost \cite{souders2009cssselectors}. This shows that efficient code matters less when the performance gain is too small for users to notice, especially if the optimization makes the code harder to maintain.
 
 \subsection{When efficiency still matters}
 
