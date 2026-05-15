@@ -208,7 +208,7 @@ To understand why adding more computing power does not always solve performance 
   \caption{Amdahl's law demonstrates the theoretical maximum speedup of an overall system and the concept of diminishing returns \cite{wikipediaamdahlslaw}.}
 \end{figure}
 
-This idea is closely related to the research question. More powerful CPUs can improve those parts of a program that are limited by computation, but they cannot eliminate every bottleneck! If most of the execution time is spent in a serial section, in memory access or in disk I/O, then adding more CPU power does not do much. In these cases, it is better to first understand where the program is slow. If the problem is due to the code itself, then the code can be improved instead.
+This idea is also related to the research question. More powerful CPUs can improve those parts of a program that are limited by computation, but they cannot eliminate all bottlenecks! If most of the time spent in a serial section, in memory access or in disk I/O, then adding more CPU power does not do much. It is better to first understand where the program is slow. If the problem is due to the code, then the code can be improved.
 
 A real example comes from Cloudflare, a company that handles a large amount of internet traffic. When Cloudflare tested a new generation of servers with more CPU cores, the old software did not fully benefit from the extra hardware. Throughput increased by only 62\%, and latency became worse under heavy load. After changing the software layer that handles requests, the same new generation of servers reached about 100\% higher throughput and 70\% lower latency\cite{cloudflare2026gen13}.
 
