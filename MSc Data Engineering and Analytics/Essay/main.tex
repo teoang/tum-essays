@@ -214,6 +214,13 @@ This idea is also related to the research question. More powerful CPUs can impro
 
 A real example comes from Cloudflare, a company that handles a large amount of internet traffic. When Cloudflare tested a new generation of servers with more CPU cores, the old software did not fully benefit from the extra hardware. Throughput increased by only 62\%, and latency became worse under heavy load. After changing the software layer that handles requests, the same new generation of servers reached about 100\% higher throughput and 70\% lower latency\cite{cloudflare2026gen13}.
 
+
+
+
+And there is also an “academic” argument: writing, and knowing how to write, efficient code is often correlated with having developed an intuition and an understanding of the fundamental concepts of CS. This means that the work done in day-to-day programming will probably be of higher quality. Almost everyone could write a sorting algorithm in O(n
+2
+), but if you are able to write MergeSort, you have learned something deeper: how to divide a problem into smaller subproblems, how recursion works, and why algorithmic complexity matters. In this sense, efficient programming is not only about making a program faster, but also about developing a better way of thinking about problems.
+
 \section{Conclusion}
 
 Powerful CPUs have made many small optimizations less important. If a program is already fast enough, trying to make every part of the code more efficient may only make it harder to read and maintain.
