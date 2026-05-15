@@ -71,7 +71,7 @@
 \newcommand{\applicantname}{}
 \newcommand{\dateofbirth}{}
 \newcommand{\essaytitle}{With the recent development of powerful CPUs, is it still necessary to write highly efficient code?}
-\newcommand{\abstracttext}{TODO}
+\newcommand{\abstracttext}{This essay discusses whether highly efficient code is still necessary despite the development of powerful CPUs. It argues that small optimizations are often unnecessary when a program is already fast enough, especially if they make the code harder to maintain. However, efficient code still matters when better hardware alone cannot solve the main performance problem. For this reason, the best approach is to write clear code first, measure performance, and optimize only where it actually matters.}
 \newcommand{\degreeprogram}{M.Sc. Data Engineering and Analytics}
 \newcommand{\creationdate}{May 8, 2026}
 \newcommand{\metadataitem}[2]{%
@@ -229,7 +229,11 @@ TODO
 
 \section{Conclusion}
 
-TODO
+Powerful CPUs have made many small optimizations less important. If a program is already fast enough, trying to make every part of the code more efficient may only make it harder to read and maintain.
+
+However, efficient code is still necessary in some cases. Faster hardware cannot solve every problem, especially when the program is limited by slow code, memory access, disk operations, or parts that cannot run in parallel. In these situations, it is better to understand where the program is slow and improve that part.
+
+Therefore, efficient code still matters, but not always. The best approach is to write clear code first, measure its performance, and optimize only the parts where efficiency makes a real difference.
 
 \vspace{0.6em}
 
