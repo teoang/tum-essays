@@ -211,7 +211,7 @@ To understand why adding more computing power does not always solve performance 
 
 This idea is directly related to the research question. More powerful CPUs can improve the parts of a program that are limited by computation, but they cannot remove every bottleneck! If much of the execution time is spent in a serial section, in memory access or in disk I/O, then adding more CPU power gives only limited benefits. In these cases, it is more useful to first understand where the program is actually slow. Then, if the problem comes from the way the code is written, the code can be improved instead.
 
-A real example comes from Cloudflare, a company that handles a large amount of internet traffic. When Cloudflare tested a new generation of servers with more CPU cores, the old software did not fully benefit from the extra hardware. Throughput increased by only 62%, and latency became worse under heavy load. After changing the software layer that handles requests, the same new generation of servers reached about 100% higher throughput and 70% lower latency\cite{cloudflare2026gen13}.
+A real example comes from Cloudflare, a company that handles a large amount of internet traffic. When Cloudflare tested a new generation of servers with more CPU cores, the old software did not fully benefit from the extra hardware. Throughput increased by only 62\%, and latency became worse under heavy load. After changing the software layer that handles requests, the same new generation of servers reached about 100\% higher throughput and 70\% lower latency\cite{cloudflare2026gen13}.
 
 \subsection{TODO}
 
