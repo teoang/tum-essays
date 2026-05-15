@@ -71,7 +71,7 @@
 \newcommand{\applicantname}{}
 \newcommand{\dateofbirth}{}
 \newcommand{\essaytitle}{With the recent development of powerful CPUs, is it still necessary to write highly efficient code?}
-\newcommand{\abstracttext}{The following essay explores the need for efficient code given the emergence of very robust CPUs. It argues that small optimizations are often unnecessary when a program is already fast enough, especially if they make the code harder to maintain. However, efficient code still matters when better hardware alone cannot solve the main performance problem.}
+\newcommand{\abstracttext}{The following essay discusses the need for efficient code given the emergence of very robust CPUs. It argues that small optimizations are often unnecessary when a program is already fast, especially if they make the code harder to maintain. However, efficient code is still important when better hardware alone cannot solve the main performance problem.}
 \newcommand{\degreeprogram}{M.Sc. Data Engineering and Analytics}
 \newcommand{\creationdate}{May 8, 2026}
 \newcommand{\metadataitem}[2]{%
@@ -180,7 +180,7 @@ TODO
 
 \section{Introduction}
 
-Modern computers are much faster than the machines used by previous generations of programmers. CPUs are powerful, memory is larger, and many applications can also use cloud resources. For this reason, many developers may ask why they should write highly efficient code, if a less efficient solution can still do the job.
+Modern computers are much faster than computers used by previous generations of programmers. CPUs are faster, memory is larger, and many applications can also use cloud resources. Because of this, many developers may wonder why they should write highly efficient code when a less efficient solution can still do the job.
 
 Yet this question isn’t recent. Since Moore’s Law (the idea that the number of transistors on a chip tends to double over time), computing has relied on hardware getting quicker and less expensive. This made it easier to think that inefficient software could simply be compensated by better hardware. Meanwhile, this idea was already discussed by important computer scientists. Donald Knuth, one of the most influential figures in computer science, warned that optimizing too early can be harmful (he famously argued that “premature optimization is the root of all evil.” \cite{knuth1974structured}). Knuth was saying that programmers often waste time optimizing parts of a program that are not really important, and this can make debugging harder. Later, Niklaus Wirth, a computer scientist known for designing Pascal, said that better hardware usually leads to bulkier programs instead of smarter ones \cite{wirth1995lean}.
 
