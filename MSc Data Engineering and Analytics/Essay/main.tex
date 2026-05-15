@@ -183,7 +183,7 @@ TODO
 
 Modern computers are much faster than the machines used by previous generations of programmers. CPUs are powerful, memory is larger, and many applications can also use cloud resources. For this reason, many developers may ask why they should write highly efficient code, if a less efficient solution can still do the job.
 
-Yet this concern isn’t recent. Since Moore’s Law (the idea that the number of transistors on a chip tends to double over time), computing has relied on hardware getting quicker and less expensive. This made it easier to think that inefficient software could simply be compensated by better hardware. Meanwhile, this idea was already discussed by important computer scientists. Donald Knuth, one of the most influential computer scientists ever, warned that optimizing too early can be harmful (he famously argued that “premature optimization is the root of all evil.” \cite{knuth1974structured}). Knuth was saying that programmers often waste time optimizing parts of a program that are not really important, and this can make debugging harder. Later, Niklaus Wirth, a computer scientist known for designing Pascal, remarked that better hardware usually leads to bulkier programs instead of smarter ones \cite{wirth1995lean}.
+Yet this concern isn’t recent. Since Moore’s Law (the idea that the number of transistors on a chip tends to double over time), computing has relied on hardware getting quicker and less expensive. This made it easier to think that inefficient software could simply be compensated by better hardware. Meanwhile, this idea was already discussed by important computer scientists. Donald Knuth, one of the most influential figures in computer science, warned that optimizing too early can be harmful (he famously argued that “premature optimization is the root of all evil.” \cite{knuth1974structured}). Knuth was saying that programmers often waste time optimizing parts of a program that are not really important, and this can make debugging harder. Later, Niklaus Wirth, a computer scientist known for designing Pascal, remarked that better hardware usually leads to bulkier programs instead of smarter ones \cite{wirth1995lean}.
 
 This problem is still important today. Modern CPUs are very powerful, but software is also used in bigger systems than before. The same program can run on many devices and work with large amounts of data. The real question has two parts: whether efficient code is still necessary, and in which situations it matters most.
 
@@ -193,19 +193,6 @@ With the recent development of powerful CPUs, is it still necessary to write hig
 
 \section{Discussion}
 
-\subsection{Amdahl's Law}
-
-Before discussing when efficiency matters less or more, it is useful to introduce Amdahl's Law. The law describes the maximum speed-up that can be obtained by improving only part of a system. In simple terms, if only one part of a program becomes faster, the total program does not become faster in the same proportion. The important idea is that the part that cannot be improved still limits the whole program.
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.9\linewidth]{sources/AmdahlsLaw.png}
-  \caption{Amdahl's law demonstrates the theoretical maximum speedup of an overall system and the concept of diminishing returns \cite{wikipediaamdahlslaw}.}
-\end{figure}
-
-This idea is directly related to the research question. More powerful CPUs can improve the parts of a program that are limited by computation, but they cannot remove every bottleneck! If much of the execution time is spent in a serial section, in memory access or in disk I/O, then adding more CPU power gives only limited benefits. Therefore, if efficient code is still necessary, it is not because every line must be optimized, but because the bottleneck determines the performance of the whole system.
-
-
 \subsection{When efficiency matters less}
 
 The importance of highly efficient code becomes secondary when the program is already fast enough to serve its intended function. Thus, speeding up the code may not improve the real experience for the user. For example, if a small script runs once in a while and its execution is done in a few seconds, then spending many hours to make it slightly faster may not be useful. 
@@ -214,7 +201,15 @@ A more concrete example comes from web performance. For some time, developers we
 
 \subsection{When efficiency still matters}
 
-TODO
+To understand why adding more compute do not always solve performance problems, it is useful to consider Amdahl's Law. This law says that the total speed-up of a program is limited by the part of the program that cannot be made faster. For example, if only half of a program can benefit from a faster CPU, the other half will still take the same time as before. As a result, the whole program cannot become twice as fast. This shows that hardware improvements are useful only when the slow part of the program can actually take advantage of them.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.9\linewidth]{sources/AmdahlsLaw.png}
+  \caption{Amdahl's law demonstrates the theoretical maximum speedup of an overall system and the concept of diminishing returns \cite{wikipediaamdahlslaw}.}
+\end{figure}
+
+This idea is directly related to the research question. More powerful CPUs can improve the parts of a program that are limited by computation, but they cannot remove every bottleneck! If much of the execution time is spent in a serial section, in memory access or in disk I/O, then adding more CPU power gives only limited benefits. In these cases, it is more useful to first understand where the program is actually slow. Then, if the problem comes from the way the code is written, the code can be improved instead
 
 \subsection{TODO}
 
