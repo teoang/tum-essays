@@ -108,18 +108,6 @@
 
 {\LARGE\bfseries \essaytitle\par}
 
-\vspace{0.75cm}
-
-\fbox{\begin{minipage}[c][5cm][c]{0.43\textwidth}
-\centering
-\end{minipage}}
-
-\vspace{0.25cm}
-
-{\small\itshape TODO\par}
-
-\vspace{0.15cm}
-
 \vfill
 
 {\large Matteo Angeloro\par}
@@ -163,15 +151,6 @@
 
 \tableofcontents
 
-\vfill
-
-\begin{center}
-\begin{minipage}{0.82\textwidth}
-\itshape
-TODO
-\end{minipage}
-\end{center}
-
 \clearpage
 \hypersetup{pageanchor=true}
 \pagenumbering{arabic}
@@ -182,9 +161,9 @@ TODO
 
 Modern computers are much faster than computers used by previous generations of programmers. CPUs are faster, memory is larger, and many applications can also use cloud resources. Because of this, some developers may wonder why they should write highly efficient code when a less efficient solution can still do the job.
 
-In some ways, in this debate we can observe some of the same arguments that are already present in other debates in CS, for example whether or not it is necessary to learn assembly, when nowadays there are programs that abstract away all the complexity involved in learning assembly. Or, in the field of ML, whether or not it is necessary to learn the mathematical foundations, when PyTorch and other tools already handle much of the underlying complexity.
+In some ways, in this debate we can observe some of the same arguments that are already present in other debates in CS, for example whether or not it is necessary to learn assembly, when modern programming languages and tools abstract away much of the underlying complexity. Or, in the field of ML, whether or not it is necessary to learn the mathematical foundations, when PyTorch and other tools already handle much of that complexity.
 
-Yet this question isn’t recent. Since Moore’s Law (the idea that the number of transistors on a chip tends to double over time), computing has relied on hardware getting quicker and less expensive. This made it easier to think that inefficient software could simply be compensated by better hardware. Meanwhile, this idea was already discussed by important computer scientists. Donald Knuth, one of the most influential figures in computer science, warned that optimizing too early can be harmful (he famously argued that “premature optimization is the root of all evil.” \cite{knuth1974structured}). Knuth was trying to say that programmers often waste time optimizing parts of a program that are not really important, and this can make debugging harder. Later, Niklaus Wirth, a computer scientist known for designing Pascal, said that better hardware usually leads to bulkier programs instead of smarter ones \cite{wirth1995lean}.
+Yet this question isn’t recent. Since Moore’s Law (the idea that the number of transistors on a chip tends to double over time), computing has relied on hardware getting quicker and less expensive. This made it easier to think that inefficient software could simply be compensated by better hardware. Meanwhile, this idea was already discussed by important CS figures. Donald Knuth, one of the most influential figures in CS, warned that optimizing too early can be harmful (he famously argued that “premature optimization is the root of all evil.” \cite{knuth1974structured}). Knuth was trying to say that programmers often waste time optimizing parts of a program that are not really important, and this can make debugging harder. Later, Niklaus Wirth, a CS researcher known for designing Pascal, said that better hardware usually leads to bulkier programs instead of smarter ones \cite{wirth1995lean}.
 
 Today, the issue is still a problem. Obviously, modern CPUs are extremely powerful, but software is also used in larger systems than ever before. The same program can run on many devices and work with large amounts of data. So the real question has two parts: whether efficient code is still necessary, and in which situations it matters most.
 
@@ -210,16 +189,13 @@ To understand why adding more computing power does not always solve performance 
   \caption{Amdahl's law demonstrates the theoretical maximum speedup of an overall system and the concept of diminishing returns \cite{wikipediaamdahlslaw}.}
 \end{figure}
 
-This idea is also related to the research question. More powerful CPUs can improve those parts of a program that are limited by computation, but they cannot eliminate all bottlenecks! If most of the time spent in a serial section, in memory access or in disk I/O, then adding more CPU power does not do much. It is better to first understand where the program is slow. If the problem is due to the code, then the code can be improved.
+This idea is also related to the research question. More powerful CPUs can improve those parts of a program that are limited by computation, but they cannot eliminate all bottlenecks. If most of the time is spent in a serial section, in memory access or in disk I/O, then adding more CPU power does not do much. It is better to first understand where the program is slow. If the problem is due to the code, then the code can be improved.
 
-A real example comes from Cloudflare, a company that handles a large amount of internet traffic. When Cloudflare tested a new generation of servers with more CPU cores, the old software did not fully benefit from the extra hardware. Throughput increased by only 62\%, and latency became worse under heavy load. After changing the software layer that handles requests, the same new generation of servers reached about 100\% higher throughput and 70\% lower latency\cite{cloudflare2026gen13}.
+A real example comes from Cloudflare, a company that handles a large amount of internet traffic. When Cloudflare tested a new generation of servers with more CPU cores, the old software did not fully benefit from the extra hardware. Throughput increased by only 62\%, and latency became worse under heavy load. After changing the software layer that handles requests, the same new generation of servers reached about 100\% higher throughput and 70\% lower latency \cite{cloudflare2026gen13}.
 
+The same idea can also be seen in modern AI systems. DeepSeek-V3 is a useful example because it shows that large models are not trained efficiently only by adding more hardware (especially in a context where access to advanced hardware is limited, as in China). Instead, the team focused on making better use of the hardware they had available. Their technical report explains that they trained the model on 2048 NVIDIA H800 GPUs and used several optimizations to reduce training cost, such as FP8 mixed-precision training, better communication between GPUs, etc. These improvements helped them bring to market models that are much cheaper from an economic point of view.
 
-
-
-And there is also an “academic” argument: writing, and knowing how to write, efficient code is often correlated with having developed an intuition and an understanding of the fundamental concepts of CS. This means that the work done in day-to-day programming will probably be of higher quality. Almost everyone could write a sorting algorithm in O(n
-2
-), but if you are able to write MergeSort, you have learned something deeper: how to divide a problem into smaller subproblems, how recursion works, and why algorithmic complexity matters. In this sense, efficient programming is not only about making a program faster, but also about developing a better way of thinking about problems.
+There is also an educational argument: writing, and knowing how to write, efficient code is often correlated with having developed an intuition and an understanding of the fundamental concepts of CS. This means that the work done in day-to-day programming will probably be of higher quality. For example, almost everyone could write a sorting algorithm in \(O(n^2)\), but if you are able to write MergeSort, you have learned something deeper: how to divide a problem into smaller subproblems, how recursion works, and why algorithmic complexity matters. In this sense, efficient programming is not only about making a program faster, but also about developing a better way of thinking about problems.
 
 \section{Conclusion}
 
