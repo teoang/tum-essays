@@ -1,0 +1,364 @@
+\documentclass[12pt,a4paper]{article}
+
+% TUM style guide: A4, Times/Arial, 12 pt, 2 cm margins, 1.5 line spacing.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{etoolbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[style=ieee,backend=biber]{biblatex}
+
+\addbibresource{references.bib}
+\urlstyle{same}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{textgray}{HTML}{222222}
+\definecolor{rulegray}{HTML}{B8C2CC}
+
+\newtcolorbox{theorembox}[1][Theorem]{
+  colback=white,
+  colframe=rulegray,
+  coltitle=textgray,
+  fonttitle=\bfseries,
+  title=#1,
+  boxrule=0.5pt,
+  arc=1mm,
+  left=5pt,
+  right=5pt,
+  top=5pt,
+  bottom=5pt
+}
+
+\onehalfspacing
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.2em}
+\setlength{\columnsep}{18pt}
+\setlength{\emergencystretch}{2em}
+\color{textgray}
+
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{}
+\fancyhead[R]{\footnotesize\essaytitle}
+\fancyfoot[C]{\footnotesize Page \thepage\ of \pageref*{LastPage}}
+
+\titleformat{\section}
+  {\large\bfseries}
+  {\thesection}
+  {0.6em}
+  {}
+  []
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection}
+  {0.6em}
+  {}
+  []
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}
+  {\thesubsubsection}
+  {0.6em}
+  {}
+  []
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0.25em}
+
+\setlength{\bibitemsep}{0.45em}
+
+\hypersetup{
+  pdftitle={Scientific Essay},
+  pdfauthor={},
+  pdfsubject={Application for M.Sc. Mathematics in Data Science},
+  pdfkeywords={TUM, M.Sc. Mathematics in Data Science, scientific essay}
+}
+
+\newenvironment{openingstat}
+  {\begin{quote}\large\itshape\color{textgray}}
+  {\end{quote}\vspace{0.4em}}
+
+\newcommand{\applicantname}{}
+\newcommand{\dateofbirth}{}
+\newcommand{\essaytitle}{Farkas' Lemma}
+\newcommand{\abstracttext}{This essay discusses Farkas' Lemma, a theorem from optimization that I encountered during my undergraduate studies. It explains the theorem in simple terms, gives a short proof sketch, and discusses why infeasibility certificates are useful in data science.}
+\newcommand{\degreeprogram}{M.Sc. Mathematics in Data Science}
+\newcommand{\creationdate}{May 8, 2026}
+\newcommand{\metadataitem}[2]{%
+  \ifdefempty{#2}{}{\textbf{#1}\hspace{0.4em}#2\par}%
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\pagenumbering{roman}
+
+% //Cover
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{0.55cm}
+
+\includegraphics[width=0.13\textwidth]{cover/logo_tum.png}
+
+\vspace{0.2cm}
+
+{\Large Technical University of Munich\par}
+
+\vspace{0.2cm}
+
+{\normalsize Application for M.Sc. Mathematics in Data Science\par}
+
+\vspace{0.9cm}
+
+\textcolor{rulegray}{\rule{0.72\textwidth}{0.4pt}}
+
+\vspace{0.6cm}
+
+{\LARGE\bfseries \essaytitle\par}
+
+\vfill
+
+{\large Matteo Angeloro\par}
+
+\vspace{0.25cm}
+
+{\normalsize \creationdate\par}
+
+\end{titlepage}
+% //End cover
+
+\setcounter{page}{2}
+\thispagestyle{empty}
+
+\vspace*{1cm}
+
+\begin{flushleft}
+  \ifdefempty{\essaytitle}
+    {{\LARGE\bfseries Scientific Essay / Paper\par}}
+    {{\LARGE\bfseries \essaytitle\par}}
+
+  \vspace{0.8em}
+
+  \textcolor{rulegray}{\rule{\textwidth}{0.4pt}}
+
+  \vspace{0.9em}
+
+  \metadataitem{Applicant}{\applicantname}
+  \metadataitem{Date of birth}{\dateofbirth}
+
+\end{flushleft}
+
+\ifdefempty{\abstracttext}{}{%
+  \vspace{1em}
+  {\large\bfseries Abstract\par}
+  \vspace{0.4em}
+  \abstracttext
+}
+
+\clearpage
+
+\tableofcontents
+
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\twocolumn
+
+\section{Introduction}
+
+During my undergraduate studies, one of the results that impressed me was Farkas' Lemma. I encountered it in an Optimization course, after studying linear programs, feasible solutions, duality, and the simplex method. I chose this theorem because it connects these ideas with a simple question: if a linear system has no solution, can we prove why?
+
+\section{Discussion}
+
+\subsection{Useful Initial Definitions}
+
+\subsubsection{Linear Program}
+
+A linear program is an optimization problem where the objective function and the constraints are linear. A common standard form is:
+\[
+(P)\quad \max c^T x
+\quad \text{subject to} \quad Ax \leq b,\ x \geq 0.
+\]
+Here, \(x\) is the vector of variables, \(c^T x\) is the objective function, and the inequalities are the constraints.
+
+\subsubsection{Feasibility}
+
+For a linear program with constraints \(Ax \leq b\) and \(x \geq 0\), the feasible set is
+\[
+\mathcal{F}=\{x \in \mathbb{R}^n : Ax \leq b,\ x \geq 0\}.
+\]
+A point \(x\) is feasible if \(x \in \mathcal{F}\). The linear program is feasible if this set is not empty, that is, if \(\mathcal{F}\neq\emptyset\).
+
+\subsubsection{Dual Program}
+
+The dual program is another linear program built from the primal one. For the standard form above, the dual is:
+\[
+(D)\quad \min b^T y
+\quad \text{subject to} \quad A^T y \geq c,\ y \geq 0.
+\]
+The idea is that the dual gives an upper bound on what the primal program can achieve.
+When the primal has equality constraints, the corresponding dual variables are free.
+
+\subsubsection{Strong Duality Theorem}
+
+\begin{theorembox}[Strong Duality Theorem]
+Given a primal-dual pair of linear programs \((P)\) and \((D)\), exactly one of the following possibilities occurs:
+
+\begin{enumerate}
+    \item Both \((P)\) and \((D)\) are infeasible.
+    \item \((P)\) is feasible and unbounded, while \((D)\) is infeasible.
+    \item \((D)\) is feasible and unbounded, while \((P)\) is infeasible.
+    \item Both \((P)\) and \((D)\) are feasible and bounded, and they share the same optimal value.
+\end{enumerate}
+\end{theorembox}
+
+This theorem is the result used later in the proof of Farkas' Lemma.
+
+\subsection{Farkas' Lemma}
+
+Farkas' Lemma is a solvability theorem for a finite system of linear inequalities. It gives an important result that underpins linear programming duality and has played a central role in the development of mathematical optimization. In fact, Farkas' Lemma can be derived from the strong duality theorem, and strong duality can also be derived from Farkas' Lemma.
+
+First, let's state Farkas' Lemma. 
+
+\begin{theorembox}[Farkas' Lemma]
+Let \(A \in \mathbb{R}^{m \times n}\) and \(b \in \mathbb{R}^m\). Exactly one of the following two statements is true:
+
+\textbf{Case 1: there is a non-negative solution.}
+\[
+\exists x \in \mathbb{R}^n,\ x \geq 0
+\quad \text{such that} \quad Ax=b,
+\]
+
+or
+
+\textbf{Case 2: there is a certificate proving that Case 1 is impossible.}
+\[
+\begin{aligned}
+&\exists y \in \mathbb{R}^m
+\quad \text{such that} \quad A^T y \geq 0,\\
+&\text{and} \quad b^T y < 0.
+\end{aligned}
+\]
+\end{theorembox}
+
+\textbf{Case 1.} This means that I can obtain \(b\) as a linear combination of the columns of \(A\), using only non-negative coefficients.
+
+\textbf{Case 2.} With this criterion, all the vectors that can be built from \(A\) give a value \(\geq 0\), while \(b\) gives a value \(<0\). Therefore, \(b\) cannot be one of those vectors.
+
+Farkas' Lemma is an example of what we call the theorems of alternatives in optimization. In a theorem of alternatives, we usually have two statements, exactly one of which holds, while the other one does not. In this case, we have two systems, and the statement is that exactly one of these two systems will have a solution, no matter which input matrix \(A\) and vector \(b\) we have.
+
+\subsection{Proof Sketch}
+
+We need to prove two things:
+
+\textbf{1) They cannot both be true.}
+
+We proceed by contradiction. Suppose, for contradiction, that both statements are true. Therefore, suppose that there exists \(x\) such that \(Ax=b\), with \(x \geq 0\), and that there also exists \(y\) such that \(A^T y \geq 0\), but \(b^T y < 0\).
+
+Now we use \(Ax=b\). If \(Ax=b\), then I can replace \(b\) with \(Ax\) inside \(b^T y\). Then, using an algebraic property of the transpose, we get
+\[
+b^T y=(Ax)^T y=x^T A^T y.
+\]
+
+Now look at the right-hand side, \(x^T A^T y\). This is the dot product between \(x\) and \(A^T y\). But we know that \(x \geq 0\) and also \(A^T y \geq 0\).
+
+So we are taking the dot product between two vectors whose components are all non-negative. Therefore, the result must be non-negative: \(x^T A^T y \geq 0\). Thus, \(b^T y \geq 0\).
+
+However, we assumed that \(b^T y < 0\).
+
+This is a contradiction.
+
+\textbf{2) At least one of the two must be true.}
+
+It is enough to show the following statement: if Case 1 does not hold, then Case 2 must hold.
+
+In other words, we want to start from
+\[
+\text{there is no } x \geq 0
+\quad \text{such that} \quad Ax=b,
+\]
+and arrive at
+\[
+\begin{aligned}
+&\exists y \in \mathbb{R}^m
+\quad \text{such that} \quad A^T y \geq 0,\\
+&\text{and} \quad b^T y<0.
+\end{aligned}
+\]
+
+\textbf{Step 1: rewrite Case 1 as a primal program.}
+
+Case 1 says that there exists \(x \geq 0\) such that \(Ax=b\). We can rewrite this as the following linear program:
+\[
+(P)\quad \max 0^T x
+\quad \text{subject to} \quad Ax=b,\ x\geq 0.
+\]
+This program is not really used to maximize something, because \(0^T x=0\) for every \(x\). It only transforms the question
+\[
+\text{does there exist } x \text{ with } Ax=b,\ x\geq 0?
+\]
+into a linear program.
+
+Therefore, if \((P)\) is feasible, then Case 1 holds. If \((P)\) is infeasible, then Case 1 does not hold. We now want to prove Case 2 when Case 1 does not hold, so we assume that \((P)\) is infeasible.
+
+\textbf{Step 2: construct the dual of \((P)\).}
+
+Using the dual form introduced above, and since the objective function of the primal is \(0^T x\), the dual becomes
+\[
+(D)\quad \min b^T y
+\quad \text{subject to} \quad A^T y\geq 0,\ y\in\mathbb{R}^m.
+\]
+
+\textbf{Step 3: use duality to get the certificate.}
+
+The dual program is feasible, because \(y=0\) satisfies \(A^T y\geq 0\). By the strong duality theorem, there are now two relevant possibilities: either \((D)\) is feasible and unbounded while \((P)\) is infeasible, or both \((P)\) and \((D)\) are feasible and bounded and share the same optimum.
+
+We are assuming that Case 1 does not hold, so \((P)\) is infeasible. Therefore, only the first possibility can occur, and \((D)\) is unbounded below.
+
+This means that there exists a feasible vector \(y\) for the dual such that \(b^T y<0\). Being feasible for the dual means exactly that \(A^T y\geq 0\). Therefore, we have found
+\[
+\begin{aligned}
+&\exists y \in \mathbb{R}^m
+\quad \text{such that} \quad A^T y\geq 0,\\
+&\text{and} \quad b^T y<0,
+\end{aligned}
+\]
+which is exactly Case 2.
+
+\subsection{Importance in Data Science}
+
+This is important in data science because many data science problems are built around optimization. For example, we may want to fit a model, impose constraints, check whether a set of conditions is consistent, or solve a constrained decision problem. In these cases, it is useful to know not only whether a solution exists, but also why it does not exist. Farkas' Lemma gives this kind of explanation for linear systems. This makes it relevant when debugging optimization models, checking inconsistent constraints, or understanding the output of linear programming solvers.
+
+\subsection{Limitations}
+
+The form discussed here has a precise scope. It applies to finite linear systems over real numbers, with linear constraints and non-negative variables. It does not directly cover nonlinear problems, integer problems, or problems where the constraints are uncertain or noisy. There are variants and generalizations of Farkas' Lemma, but they usually require extra assumptions.
+
+There is also an interesting connection with complexity theory, which I studied in the course Automata, Computability and Complexity. For linear systems with rational input data, both a ``yes'' answer and a ``no'' answer can have short certificates that are easy to check. This places the corresponding decision problem in the class \(NP \cap coNP\) \cite{wikipedia_farkas}. This is important because it connects the theorem to a broader open question: whether every problem with short certificates for both yes and no answers can also be solved efficiently. Linear programming is now known to be solvable in polynomial time, but the general question about \(NP \cap coNP\) and \(P\) remains open \cite{clay_p_vs_np}.
+
+\section*{Declaration}
+
+I declare that this essay is my own work and that all ideas from external sources have been clearly identified.
+
+\vspace{0.6em}
+
+\clearpage
+\onecolumn
+
+\printbibliography[title={References}]
+
+\end{document}
